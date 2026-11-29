@@ -17,5 +17,5 @@ class Order(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
-    # status: Mapped[str] = mapped_column(String(50), nullable=False, server_default="pending")
+    status: Mapped[str] = mapped_column(String(50), nullable=False, server_default="pending")
     user: Mapped["User"] = relationship(back_populates="orders")
