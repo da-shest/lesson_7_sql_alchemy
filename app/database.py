@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-DATABASE_URL = 'postgresql+asyncpg://postgres:admin@localhost:5432/web_dz7'
+DATABASE_URL = 'postgresql+psycopg://postgres:admin@localhost:5432/web_dz7'
 
 engine = create_engine(DATABASE_URL, echo=True)
 
