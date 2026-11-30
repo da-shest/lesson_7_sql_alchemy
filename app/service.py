@@ -7,9 +7,9 @@ class OrderService:
         self.order_repo = order_repo
 
     def create_order(self,user_id,amount):
-        if amount <= 0:
-            raise ValueError("Сумма не может быть отрицательной")
         with self.session.begin():
+            if amount <= 0:
+                raise ValueError("Сумма не может быть отрицательной")
             user = self.user_repo.get_by_id(user_id)
             if user is None:
                 raise UserNotFoundException(user_id)
